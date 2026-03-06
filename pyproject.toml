@@ -1,0 +1,19 @@
+[project]
+name = "mysite"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "vboxuser",email = "9631633951@my.lerna.uz"}
+]
+requires-python = ">=3.12"
+dependencies = [
+    "django (>=6.0.3,<7.0.0)",
+    "gunicorn (>=25.1.0,<26.0.0)",
+    "python-dotenv (>=1.2.2,<2.0.0)",
+    "pillow (>=12.1.1,<13.0.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"

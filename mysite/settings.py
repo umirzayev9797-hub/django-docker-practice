@@ -37,22 +37,7 @@ ALLOWED_HOSTS: List[str] = [
     "localhost",
 ]
 
-INTERNAL_IPS: List[str] = [
-    "127.0.0.1",
-    "0.0.0.0",
-]
-
-if DEBUG:
-    import socket
-    try:
-        hostname, _, ips = socket.gethostbyname_ex(socket.gethostname())
-        INTERNAL_IPS.append("10.0.2.2")
-        INTERNAL_IPS.extend(
-            [ip[: ip.rfind(".")] + ".1" for ip in ips]
-        )
-    except socket.error:
-        pass
-
+# Application definition
 INSTALLED_APPS: List[str] = [
     "django.contrib.admin",
     "django.contrib.auth",
@@ -61,7 +46,6 @@ INSTALLED_APPS: List[str] = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "django.contrib.sitemaps",
-    "debug_toolbar",
     "rest_framework",
     "django_filters",
     "shopapp.apps.ShopappConfig",
@@ -77,7 +61,6 @@ MIDDLEWARE: List[str] = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
-    "debug_toolbar.middleware.DebugToolbarMiddleware",
 ]
 
 ROOT_URLCONF: str = "mysite.urls"

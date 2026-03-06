@@ -7,7 +7,7 @@ from django.urls import path
 from .common import save_csv_products
 from .models import Product, Order, ProductImage
 from .admin_mixins import ExportAsCSVMixin
-from .forms import CSVImportForm
+from .forms import CSVImportForm, ProductForm
 
 
 class OrderInline(admin.TabularInline):
@@ -30,6 +30,7 @@ def mark_unarchived(modeladmin: admin.ModelAdmin, request: HttpRequest, queryset
 
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin, ExportAsCSVMixin):
+    form = ProductForm
     change_list_template = "shopapp/products_changelist.html"
     actions = [
         mark_archived,
